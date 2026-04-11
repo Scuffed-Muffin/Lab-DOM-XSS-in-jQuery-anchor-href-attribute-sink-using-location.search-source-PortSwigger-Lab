@@ -4,8 +4,17 @@
 <br><br><br><br><br>
 When I enetered the Lab I was greeted with a bolg hosting website.
 <img width="1219" height="970" alt="image" src="https://github.com/user-attachments/assets/a2e8c97f-80f5-4d0d-8d26-0ff95b2c55bc" />
-The ideal XSS input would be the comments section. Learning from the previous labs, I entered this payload initially:
+Firstly, I tried inputting this into the comment section:
 ```
 <img src="" onerror="alert()">
 ```
 No alert was outputted.
+After this I looked around the website looking for a page that included the``` location.search ```function in it's source code.
+By doing this i found that the feedback section of the website is the vulnrable opening since it's source code looked like this:
+```
+ <script>
+   $(function() {
+     $('#backLink').attr("href", (new URLSearchParams(window.location.search)).get('returnPath'));
+   });
+ </script>
+```
